@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acerca de Llallagua</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+<style>
+    body { font-family: 'Montserrat', sans-serif; background: #0a0a0a; color: #fff; margin: 0; padding: 20px; overflow-x: hidden; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: rgba(0,0,0,0.7); backdrop-filter: blur(10px);}
+    .logo { font-size: 2rem; font-weight: 700; color: #d4af37; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: #fff; text-decoration: none; font-weight: 500; transition: all 0.3s ease; padding: 8px 15px; border-radius: 5px; }
+    .nav-links a:hover { background: rgba(212, 175, 55, 0.2); color: #d4af37; }
+    .content { margin-top: 20px; }
+    h1, h2 { color: #d4af37; }
+    p { line-height: 1.6; }
+    .back-btn { margin-top: 20px; padding: 10px 20px; background: linear-gradient(45deg, #d4af37, #8b5a2b); color: white; border: none; border-radius: 5px; cursor: pointer; transition: all 0.3s; }
+    .back-btn:hover { background: rgba(212, 175, 55, 0.8); }
+    #book3d { width: 100%; height: 500px; margin: 30px 0; }
+    .gallery { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
+    .gallery img { width: 200px; height: 150px; object-fit: cover; border-radius: 10px; border: 2px solid #d4af37; transition: transform 0.3s; cursor: pointer; }
+    .gallery img:hover { transform: scale(1.05); }
+    .cards { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+    .card { flex: 1 1 250px; background: rgba(212, 175, 55, 0.1); border: 1px solid #d4af37; padding: 15px; border-radius: 10px; transition: transform 0.3s, background 0.3s; cursor: pointer; }
+    .card:hover { transform: translateY(-5px); background: rgba(212, 175, 55, 0.2); }
+    .card h3 { color: #d4af37; margin-top: 0; }
+    .tooltip { position: relative; display: inline-block; }
+    .tooltip .tooltiptext { visibility: hidden; width: 180px; background-color: #d4af37; color: #000; text-align: center; border-radius: 5px; padding: 5px; position: absolute; z-index: 1; bottom: 125%; left: 50%; margin-left: -90px; opacity: 0; transition: opacity 0.3s; font-size: 0.9rem; }
+    .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">Estatuas Llallagua 3D</div>
+    <div class="nav-links">
+        <a href="mio.html"><i class="fas fa-home"></i> Inicio</a>
+        <a href="informacion.html"><i class="fas fa-info-circle"></i> Acerca</a>
+    </div>
+</div>
+
+<div class="content">
+    <h1>Acerca de Llallagua</h1>
+    <p>Llallagua es una ciudad ubicada en el departamento de Potosí, Bolivia, famosa por su historia minera y cultura vibrante.</p>
+
+    <!-- Libro abierto en 3D -->
+    <div id="book3d"></div>
+
+    <!-- Datos curiosos -->
+    <h2>Datos Curiosos de Llallagua</h2>
+    <div class="cards">
+        <div class="card tooltip">
+            <h3>Minería histórica</h3>
+            <p>Llallagua fue centro de extracción de estaño y plata desde el siglo XIX.</p>
+            <span class="tooltiptext">Contribuyó significativamente a la economía boliviana.</span>
+        </div>
+        <div class="card tooltip">
+            <h3>Cultura viva</h3>
+            <p>La ciudad celebra festivales mineros tradicionales y danzas típicas.</p>
+            <span class="tooltiptext">Estos eventos atraen visitantes de todo el país.</span>
+        </div>
+        <div class="card tooltip">
+            <h3>Arquitectura histórica</h3>
+            <p>Llallagua conserva edificios coloniales y antiguos molinos.</p>
+            <span class="tooltiptext">Algunos edificios datan del siglo XIX.</span>
+        </div>
+        <div class="card tooltip">
+            <h3>Educación</h3>
+            <p>Escuelas y centros técnicos mineros forman a jóvenes locales.</p>
+            <span class="tooltiptext">Preparando la próxima generación de mineros y técnicos.</span>
+        </div>
+        <div class="card tooltip">
+            <h3>Patrimonio</h3>
+            <p>Su historia minera ha sido declarada patrimonio cultural de Bolivia.</p>
+            <span class="tooltiptext">La minería ha moldeado la identidad local.</span>
+        </div>
+    </div>
+
+    <!-- Galería -->
+    <h2>Galería de Llallagua</h2>
+    <div class="gallery">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Llallagua_Plaza.jpg" alt="Plaza de Llallagua" title="Plaza principal">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/Mina_Llallagua.jpg" alt="Mina de Llallagua" title="Mina histórica">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Edificio_Historico_Llallagua.jpg" alt="Edificio histórico" title="Arquitectura histórica">
+    </div>
+
+    <button class="back-btn" onclick="window.location.href='mio.html'">Volver</button>
+</div>
+
+<script>
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a0a0a);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / 500, 0.1, 1000);
+    camera.position.set(0, 0, 6);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, 500);
+    renderer.shadowMap.enabled = true;
+    document.getElementById('book3d').appendChild(renderer.domElement);
+
+    // Iluminación
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+    scene.add(ambientLight);
+
+    const spotLight = new THREE.SpotLight(0xffffff, 1);
+    spotLight.position.set(0,5,5);
+    spotLight.castShadow = true;
+    spotLight.angle = Math.PI / 6;
+    spotLight.penumbra = 0.3;
+    scene.add(spotLight);
+
+    // Seguir el mouse para mover la luz
+    document.addEventListener('mousemove', (event) => {
+        const x = (event.clientX / window.innerWidth - 0.5) * 10;
+        const y = -(event.clientY / 500 - 0.5) * 5;
+        spotLight.position.x = x;
+        spotLight.position.y = y + 2;
+    });
+
+    // Crear textura de página
+    function createPage(text) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024;
+        canvas.height = 1024;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff8dc';
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = '#000';
+        ctx.font = '28px Montserrat';
+        ctx.textAlign = 'left';
+        const lines = text.split('\n');
+        lines.forEach((line,i)=> ctx.fillText(line, 30, 50 + i*50));
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        return new THREE.MeshStandardMaterial({ map: texture, side: THREE.DoubleSide });
+    }
+
+    const texts = [
+        "Historia de Llallagua\n- Fundada en siglo XIX\n- Minería de plata y estaño",
+        "Cultura y tradiciones\n- Festivales mineros\n- Danzas típicas y música local",
+        "Arquitectura\n- Edificios coloniales\n- Molinos antiguos preservados",
+        "Educación y patrimonio\n- Escuelas técnicas mineras\n- Patrimonio cultural declarado"
+    ];
+
+    const pages = [];
+    texts.forEach((t,i)=>{
+        const mat = createPage(t);
+        const geo = new THREE.BoxGeometry(0.9,1.4,0.02);
+        const page = new THREE.Mesh(geo, mat);
+        page.position.x = 0;
+        page.position.z = i*0.005;
+        page.castShadow = true;
+        page.receiveShadow = true;
+        pages.push(page);
+        scene.add(page);
+    });
+
+    // Cubiertas tipo V
+    const coverMaterial = new THREE.MeshStandardMaterial({ color: 0xd4af37 });
+    const leftCover = new THREE.Mesh(new THREE.BoxGeometry(0.1,1.5,0.35), coverMaterial);
+    leftCover.position.set(-0.55,0,-0.01);
+    leftCover.rotation.y = 0.35;
+    leftCover.castShadow = true;
+    scene.add(leftCover);
+
+    const rightCover = new THREE.Mesh(new THREE.BoxGeometry(0.1,1.5,0.35), coverMaterial);
+    rightCover.position.set(0.55,0,0.01);
+    rightCover.rotation.y = -0.35;
+    rightCover.castShadow = true;
+    scene.add(rightCover);
+
+    // Animación de páginas leves
+    const clock = new THREE.Clock();
+    function animate(){
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+        pages.forEach((p,i)=>{
+            p.rotation.y = Math.sin(t + i*0.3)*0.15;
+        });
+        renderer.render(scene,camera);
+    }
+    animate();
+
+    window.addEventListener('resize', ()=>{
+        camera.aspect = window.innerWidth / 500;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, 500);
+    });
+</script>
+
+</body>
+</html>

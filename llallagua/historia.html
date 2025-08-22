@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historia de Llallagua</title>
+<script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    body { margin: 0; color: #fff; background: #0a0a0a; font-family: 'Montserrat', sans-serif; }
+    .header { position: fixed; top: 0; width: 100%; padding: 20px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(0,0,0,0.7); backdrop-filter: blur(10px);}
+    .logo { font-size: 2rem; font-weight: 700; color: #d4af37; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: #fff; text-decoration: none; font-weight: 500; transition: all 0.3s ease; padding: 8px 15px; border-radius: 5px; }
+    .nav-links a:hover { background: rgba(212, 175, 55, 0.2); color: #d4af37; }
+    
+    .content {
+        max-width: 800px;
+        margin: 150px auto 50px auto; 
+        text-align: center;
+        z-index: 10;
+        position: relative; 
+        background: rgba(10, 10, 10, 0.9);
+        padding: 30px; 
+        border-radius: 10px;
+    }
+    
+    h1, h2, h3 { color: #d4af37; margin-bottom: 15px; }
+    p { line-height: 1.6; margin: 0 auto 20px auto; text-align: justify; }
+    .back-btn { margin-top: 20px; padding: 10px 20px; background: linear-gradient(45deg, #d4af37, #8b5a2b); color: white; border: none; border-radius: 5px; cursor: pointer; transition: all 0.3s; }
+    .back-btn:hover { background: rgba(212, 175, 55, 0.8); }
+    .statue-img { width: 300px; border-radius: 10px; border: 2px solid #d4af37; margin-bottom: 20px; }
+    .video-container { margin-top: 20px; }
+    video { width: 100%; border-radius: 10px; border: 2px solid #d4af37; }
+    
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">Estatuas Llallagua 3D</div>
+    <div class="nav-links">
+        <a href="mio.html"><i class="fas fa-home"></i> Inicio</a>
+        <a href="acerca.html"><i class="fas fa-info-circle"></i> Acerca</a>
+        <a href="historia.html"><i class="fas fa-history"></i> Historia</a>
+    </div>
+</div>
+
+<div class="content">
+    <h1>Historia de Llallagua</h1>
+    <p>Llallagua es una ciudad ubicada en el departamento de Potosí, Bolivia. Su origen está estrechamente ligado a la actividad minera, especialmente la extracción de plata y estaño, desde el siglo XIX. La ciudad se desarrolló alrededor de sus minas y se convirtió en un centro económico vital para la región.</p>
+    <p>Durante el auge minero, Llallagua fue escenario de importantes movimientos sociales y sindicales. Los trabajadores mineros lucharon por mejores condiciones laborales, derechos salariales y seguridad en las minas. Estas luchas marcaron la identidad de la comunidad y fortalecieron la cohesión social.</p>
+    <p>La arquitectura de Llallagua refleja su historia: edificios coloniales, antiguos molinos y viviendas típicas que aún se conservan. La Plaza Principal y la Iglesia local son símbolos históricos que narran la vida de la ciudad durante los siglos XIX y XX.</p>
+    <p>La educación en Llallagua también tiene relevancia histórica, con escuelas y centros técnicos mineros que forman a jóvenes en técnicas de extracción y procesamiento de minerales. La Universidad UNSXX ha contribuido significativamente al desarrollo académico y cultural de la región.</p>
+    <p>Además, la ciudad celebra festivales y danzas tradicionales que mantienen viva la cultura local, atrayendo visitantes y fortaleciendo la identidad de sus habitantes. El patrimonio cultural minero ha sido declarado patrimonio nacional, reconociendo la importancia histórica y social de Llallagua.</p>
+
+    <h2>Estatua de Llallagua - Universidad UNSXX</h2>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Llallagua_Plaza.jpg" alt="Estatua Llallagua" class="statue-img">
+    <p>La estatua de Llallagua, ubicada frente a la Universidad UNSXX, rinde homenaje a los mineros y a la historia minera de la ciudad. Esta obra simboliza el esfuerzo y la dedicación de los habitantes a lo largo de los años y se ha convertido en un ícono cultural.</p>
+    
+    <div class="video-container">
+        <h3>Video Historia de Llallagua - UNSXX</h3>
+        <video controls>
+            <source src="historia_llallagua.mp4" type="video/mp4">
+            Tu navegador no soporta videos HTML5.
+        </video>
+    </div>
+    
+    <button class="back-btn" onclick="window.location.href='mio.html'">Volver</button>
+</div>
+
+<script>
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a0a0a);
+
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 0, 6); // Ajuste de la posición inicial de la cámara
+
+    const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.25;
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+    scene.add(ambientLight);
+
+    const spotLight = new THREE.SpotLight(0xffffff, 1);
+    spotLight.position.set(5, 5, 5);
+    spotLight.castShadow = true;
+    scene.add(spotLight);
+
+    document.addEventListener('mousemove', (event)=>{
+        const x = (event.clientX / window.innerWidth - 0.5) * 10;
+        const y = -(event.clientY / window.innerHeight - 0.5) * 5;
+        spotLight.position.x = x;
+        spotLight.position.y = y + 2;
+    });
+
+    let scroll;
+    function createScroll(text){
+        const width = 1.5, height = 0.8, curve = 0.2;
+        const geometry = new THREE.PlaneGeometry(width, height, 20, 5);
+        for(let i=0; i<geometry.attributes.position.count; i++){
+            const x = geometry.attributes.position.getX(i);
+            const z = Math.sin((x/width)*Math.PI)*curve;
+            geometry.attributes.position.setZ(i, z);
+        }
+        geometry.computeVertexNormals();
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024; canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = "#fff8dc";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = "#000";
+        ctx.font = "80px Montserrat";
+        ctx.textAlign = "center";
+        ctx.fillText(text, canvas.width/2, canvas.height/2 + 20);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        const material = new THREE.MeshStandardMaterial({ 
+            map: texture, 
+            side: THREE.DoubleSide,
+            wireframe: false
+        });
+
+        scroll = new THREE.Mesh(geometry, material);
+        scroll.position.set(0, 2.5, -2); // CAMBIO: Nueva posición arriba del contenido
+        scroll.rotation.y = 0; // Rotación para ver el objeto de frente
+        scroll.scale.x = 0.01;
+        scene.add(scroll);
+    }
+
+    createScroll("UNSXX");
+
+    document.addEventListener('mousemove', (event)=>{
+        if(!scroll) return;
+        const mouseX = (event.clientX / window.innerWidth - 0.5) * 2;
+        scroll.scale.x = 0.5 + 0.5 * (1 + mouseX);
+    });
+
+    function animate(){
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('resize', ()=>{
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+</script>
+</body>
+</html>
